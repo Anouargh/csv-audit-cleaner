@@ -1,3 +1,5 @@
+Historical v0.1 baseline only. For current results run python -m unittest discover -s tests -v from the project root.
+
 test_bad_currency_and_amount (test_audit.AuditTests.test_bad_currency_and_amount) ... ok
 test_baseline (test_audit.AuditTests.test_baseline) ... ok
 test_cli_output_existing_not_overwritten (test_audit.AuditTests.test_cli_output_existing_not_overwritten) ... ok

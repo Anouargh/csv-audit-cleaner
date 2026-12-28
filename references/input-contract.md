@@ -1,4 +1,4 @@
-# Input contract (MVP 0.1)
+# Canonical gross CSV contract · report schema 0.1
 
 These rules apply directly to `audit_cod.py`. For noncanonical CSV, first use the [explicit mapping dry run](../README.md#cod-001-synthetic-mapping-dry-run). It accepts configured headers, status labels, comma/semicolon/tab delimiters and dot/comma decimals. Only a successful complete preview produces canonical copies for this contract.
 
@@ -29,3 +29,6 @@ Outputs: audit.json with input SHA-256, row counts, accepted ID source line refe
 - Partial/overpayments must be per-order. Orphans and non-delivered remittances must be flagged.
 - Gross principal logic only. No validation against a bank, courier, real merchant data, tax rules or profit calculation. No XLSX support in this MVP.
 - This script reads in memory and limits input files to 20 MiB each and 100,000 rows each; larger exports need a separately tested streaming implementation.
+
+
+The gross JSON version identifies the schema independently of the application release. All CSV readers preserve raw hashes and physical line references. They omit only trailing zero-field records from processed row counts and report a positive count as `ignored_trailing_empty_rows` on the affected source. This does not apply inside quoted fields. Interior blanks, whitespace and quoted empty values remain subject to validation.

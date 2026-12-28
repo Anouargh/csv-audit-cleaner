@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSV Audit Cleaner · Local review</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+<header><div><strong><span class="logo">✓</span> CSV Audit Cleaner</strong><small>● &nbsp; Local session</small></div></header>
+<main>
+<section class="intro"><div><h1>Review courier payments</h1><p>Compare cash-on-delivery records on this computer.</p></div>
+<button id="demo" type="button">Try a net example</button></section>
+<div class="layout">
+<form id="form" autocomplete="off">
+<h2>1 &nbsp; Choose your records</h2>
+<label>Review type<select id="mode">
+<option value="gross">Gross · canonical orders and payments</option>
+<option value="mapped">Gross · custom CSV with mapping JSON</option>
+<option value="net">Net · settlement by batch</option></select></label>
+<p id="hint"></p><div id="files"></div>
+<h2>2 &nbsp; Confirm the details</h2>
+<div class="pair"><label>Currency<input required id="currency" placeholder="MAD" pattern="[A-Z]{3}" maxlength="3"></label>
+<label class="net">Month<input type="month" id="period" placeholder="YYYY-MM"></label></div>
+<label class="net">Evidence through month end<select id="coverage"><option value="">Select coverage</option><option value="complete">All orders, lines and payouts complete</option><option value="incomplete">Incomplete or uncertain</option></select></label>
+<label class="check"><input type="checkbox" id="confirmed" required><span id="basis"></span></label>
+<label class="check net"><input type="checkbox" id="deductions">Only eligible fees and courier-paid refunds are deducted.</label>
+<button id="run">Run review →</button>
+</form>
+<div><section id="result" aria-live="polite"></section>
+<p class="privacy">Keep downloads private. Reports contain IDs and amounts. This tool does not verify bank receipts.</p></div>
+</div></main></html>

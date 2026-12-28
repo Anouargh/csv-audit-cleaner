@@ -1,11 +1,23 @@
 ---
 name: csv-audit-cleaner
-description: Audit and reconcile e-commerce cash-on-delivery order CSVs against courier remittance CSVs using deterministic local arithmetic, preserving source files and identifying duplicates, conflicts, missing payments, and overpayments. Use for COD data-quality and settlement review, not tax filing or general accounting certification.
+description: Review cash-on-delivery orders against gross courier remittances or compare net settlements by batch. Use canonical CSV, explicit gross CSV mapping or the local browser interface for CSV and plain XLSX. Preserve source references and flag discrepancies.
 ---
 
 # CSV Audit Cleaner — COD
 
-Use this skill to produce a reproducible, inspectable reconciliation, not to guess what messy records mean. This first release supports canonical CSV inputs for orders and **gross COD principal** remittances; it is not a generic Excel cleaner, profit calculator, payment service, or accounting certification.
+Choose the workflow from the evidence. Confirm gross versus net before processing. Require one two-decimal currency per run, such as EUR, USD or MAD. Keep the original amounts and currency codes. Never infer the currency from a country, language or sample. This tool does not perform FX conversion or certify accounts.
+
+## Local browser option
+
+For interactive CSV or plain XLSX review, follow the [local interface guide](README.md#open-the-local-interface). Start `scripts/local_ui.py` with Python on the user's trusted computer only. Never forward the port or share the session URL. CSV works without optional packages. Excel requires openpyxl 3.1.5, a visible worksheet explicitly selected for each input, canonical headers and text IDs. Do not install dependencies without approval. Custom gross mapping is text-only. Keep the actual reports and sources.json together privately. Match worksheet rows to CSV lines and distinguish original and converted hashes. Stop on fatal errors and resolve provisional exceptions. Close the tab and stop the server after review.
+
+## Net settlement only
+
+When the user explicitly requests net comparison, follow the [settlement contract](references/settlement-contract.md) and the [settlement command](README.md#compare-net-courier-settlements-separately). Use `scripts/settle_cod.py` with canonical orders, lines and payouts in a fresh private location. Never feed net payments to the gross workflow. Confirm month, coverage of all ledgers, currency, gross collections, eligible fees and courier-paid refunds. Stop if meanings are unresolved. Use incomplete coverage for missing evidence. Keep records and reports local and private.
+
+Read `settlement.json`. Explain expected net, reported paid, outstanding and overpayments by batch separately. Do not claim bank verification. Exit 0 is complete within the declarations. On 2 stop for provisional issues or CLI usage errors. On 1 discard partial output and resolve the failure. Do not send payment instructions.
+
+## Gross COD only
 
 1. Read [input contract](references/input-contract.md). Confirm the order ID, event ID, currency, meaning of status, and whether payments are gross COD principal rather than net amounts after fees. If source headers differ, map them explicitly into separate canonical copies after agreeing on ambiguous fields. Never convert identifiers into numbers or infer a missing amount, currency, or status.
 2. For sensitive records use only the user's authorized local workflow. Do not send files, rows, or even audit logs to external models/services absent authorization. Use synthetic fixtures when testing. Never overwrite inputs.
