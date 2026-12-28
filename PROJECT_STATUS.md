@@ -42,3 +42,47 @@ Clean detached worktree at the fix commit, `python -m unittest discover -s tests
 - Local release/v0.2.0-beta adds the MIT license, README, diagrams, social preview and this evidence only. The accompanying archive manifest identifies the candidate commit. No merge or public release has been performed here.
 
 Python 3.12.14, `python -m unittest discover -s tests -v` passed 29/29. Ran the README sample with `python scripts/audit_cod.py --orders fixtures/orders.csv --remittances fixtures/remittances.csv --currency MAD --out-dir local-reports/sample` and both mapping demo commands above. All three exited 0. Original MAD totals were 500.00 delivered, 200.00 remitted, 300.00 outstanding and 150.00 refused face. Mapped audit matched the preview. All six README links resolved locally. Both SVGs parsed and rendered in Inkscape. The social preview is 1280 × 640. No live GitHub display, agent integration or real merchant data was tested.
+
+## COD-002 local review
+
+Branch `development/cod-002` from local release tree `22421c8e8b6648c35d90ebf719436046e66fc7d2`. Implementation `55e1d866726263695524265659b91b74f2046516`. Existing gross scripts, fixtures and tests remain unchanged. Coordinator supplied public baseline dc7750c3ce4ea4f922938ddbdf262508ae5b8244. No remote check performed.
+
+Clean worktree, Python 3.12.14, `python -m unittest discover -s tests` passed 55/55 (29 existing and 26 new). Ran all README shell blocks, including the following after creating local-reports.
+
+```sh
+python scripts/settle_cod.py --orders fixtures/settlement/orders.csv --lines fixtures/settlement/lines.csv --payouts fixtures/settlement/payouts.csv --period 2026-01 --currency MAD --basis gross-to-net --deductions eligible-fees-and-courier-refunds --coverage complete --out-dir local-reports/settlement
+```
+
+All four CLIs exited 0. B01 collected MAD 300 less 30 fees and 40 courier refunds, expected 230, paid 200, outstanding 30, refused face 150 separate. Synthetic only. Single month, one batch per order, full face collection required. No independent verification of coverage, eligibility or payment.
+
+## COD-003 local review
+
+Local branch `development/cod-003` from accepted COD-002 `e8b2a894cf1a509b3547c5f25c3bebac82bbeae6`. UI implementation `13e5f1b200aba3c33b3d130c2194ee34cdffc381`. No existing core script or test changed.
+
+Clean Linux worktree, Python 3.12.14 and existing openpyxl 3.1.5. `python -m unittest discover -s tests` passed 65/65 (55 prior, 10 new). Includes loopback POST validation, source hashes, rejected workbooks and CSV operation without site packages. Ran `python scripts/local_ui.py` through headless Chromium with local Playwright. Exercised the synthetic demo (MAD 230 expected, 200 paid, 30 outstanding), incomplete coverage, canonical CSV, mapped text, gross and net XLSX sheet selection, JSON downloads and formula failure. Checked 390px layout width and captured the desktop example. Browser harness and screenshot are outside the source tree.
+
+Synthetic only. No Windows, macOS, physical phone, live merchant, third-party security or full Excel interoperability testing. Restricted workbook subset only. Review candidate with no deployment.
+
+## Historical plan after COD-003 (see COD-004 progress below)
+
+These items remain proposals. Keep each change small and independently tested.
+
+1. **Before the next beta** — Restrict original gross audit output permissions and test them across platforms. Specify handling of truly empty trailing rows while retaining malformed and whitespace-only records for review. Align version labels, report schema and regenerated demo evidence. Check permissions and runner budget before enabling CI for Python 3.10–3.13.
+2. **International imports** — Specify opt-in Windows-1252 decoding, locale, decimal and grouping conventions, trimming and skipped header/footer rows. Test ambiguity, identifier preservation and source lineage. Add French and Arabic quick starts.
+3. **Settlement coverage** — Design multi-month coverage, aging, explicit returns and exchanges, partial collections and tracking aliases. Require evidence for every allocation across batches and test unresolved cases.
+4. **Regional templates** — Build Shopify, WooCommerce and multiple global carrier mappings from documented sample exports or authorized anonymized data only. Identify tested formats and regions precisely. Never invent verified templates or send real merchant information externally.
+5. **Merchant exception export** — Provide a readable summary of exceptions, affected orders or batches, source references and follow-up steps. Preserve provisional status and minimize private details.
+
+## COD-004 local hardening
+
+Branch `development/cod-004` from a5622440aa0eafb692f3932f99c155da0b225455. Implementation ab41da5c9f9785dd006d55f8a44fc9f7bf57b4d2. Local evidence only. Completed the permission, trailing-record, evidence and worksheet changes plus English, French and Arabic quick starts. Other import and settlement extensions remain deferred.
+
+Clean Linux checkout, Python 3.12.14 and openpyxl 3.1.5. `python -m unittest discover -s tests` passed 70/70, including owner-only gross directories under umask 000, overlapping hidden columns and all three CSV paths. Ran all four README CLI commands successfully and checked local README links. Headless Chromium exercised `python scripts/local_ui.py`, including switching sheets after a net result, clearing both confirmations, coverage, downloads and totals, and rejecting hidden columns C–F. Demo screenshot unchanged. Windows ACLs, macOS and other Python versions were not tested locally.
+
+GitHub Actions **NOT_RUN**. Parsed workflow YAML and checked the 3.10–3.13 matrix locally. The job is restricted to public repositories on standard ubuntu-latest with a timeout and read-only contents. [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) lists standard hosted runners as free for public repositories. No billing or remote settings changed.
+
+## v0.3.0-beta local release candidate
+
+Branch `release/v0.3.0-beta` from bbfd6dc6f6f74648e9aa468b68b5e74982c7c661. Documentation and assets at 4f0d1519088ac0dc3297a7357a4022233d18da0e. This follow-up records evidence only. Scripts, UI code, tests, fixtures, gross diagrams, workflow and MIT license are unchanged.
+
+Clean Linux worktree, Python 3.12.14 and openpyxl 3.1.5. `python -m unittest discover -s tests` passed 70/70. All four README CLI commands exited 0. All local README links resolved. Inspected the 1340 × 1051 synthetic Chromium capture and the 1280 × 640 social preview against batch B01 (MAD 300 gross, 30 fees, 40 refunds, 230 expected, 200 paid, 30 outstanding). GitHub Actions **NOT_RUN**. No remote publication or live GitHub rendering verified. Pending final release decision.

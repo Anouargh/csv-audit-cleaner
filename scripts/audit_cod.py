@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local deterministic COD audit, MVP 0.1. Python 3.10+; standard library only."""
+"""Local deterministic COD audit, report schema 0.1. Python 3.10+; standard library only."""
 import argparse, csv, hashlib, io, json, re, sys
 from collections import defaultdict
 from pathlib import Path
@@ -21,6 +21,23 @@ def cents(v):
 def money(c):
     return f"{c // 100}.{c % 100:02d}"
 
+def csv_records(reader, metadata):
+    """Defer zero-field records until the next record proves they are interior."""
+    pending = []
+    for count, row in enumerate(reader, 1):
+        if count > MAX_ROWS:
+            raise ValueError("too many rows")
+        if not row:
+            pending.append(reader.line_num)
+            continue
+        for line in pending:
+            yield line, []
+        pending.clear()
+        yield reader.line_num, row
+    if pending:
+        metadata["ignored_trailing_empty_rows"] = len(pending)
+
+
 def load(path, fields, currency, source, issues):
     with path.open("rb") as f:
         data = f.read(MAX_BYTES + 1)
@@ -32,11 +49,9 @@ def load(path, fields, currency, source, issues):
         raise ValueError(f"{source}: wrong or missing headers")
     groups = defaultdict(list)
     n = 0
-    for row in reader:
+    metadata = {}
+    for line, row in csv_records(reader, metadata):
         n += 1
-        if n > MAX_ROWS:
-            raise ValueError(f"{source}: too many rows")
-        line = reader.line_num
         key = row[0] if row and ID.fullmatch(row[0]) else None
         errors = []
         if len(row) != len(fields):
@@ -74,7 +89,7 @@ def load(path, fields, currency, source, issues):
             accepted_sources[key] = {"lines": lines, "amount": money(value[1]), ("status" if source == "orders" else "order_id"): value[0]}
             if len(entries) > 1:
                 issues.append({"source":source,"id":key,"lines":lines,"code":"duplicate_equivalent"})
-    return valid, {"sha256":digest,"input_rows":n,"accepted_unique_ids":len(valid),"accepted_sources":accepted_sources}
+    return valid, {**metadata,"sha256":digest,"input_rows":n,"accepted_unique_ids":len(valid),"accepted_sources":accepted_sources}
 
 def reconcile(orders_path, remits_path, currency):
     if not re.fullmatch(r"[A-Z]{3}",currency):
@@ -127,7 +142,7 @@ def main():
     a=p.parse_args()
     try:
         report, rows = reconcile(a.orders,a.remittances,a.currency)
-        a.out_dir.mkdir(parents=False,exist_ok=False)
+        a.out_dir.mkdir(mode=0o700,parents=False,exist_ok=False)
         with (a.out_dir/"ledger.csv").open("x",encoding="utf-8",newline="") as f:
             w=csv.DictWriter(f,fieldnames=["order_id","status","face_amount","currency","linked_remitted","outstanding","overpayment","subset_state","report_status"])
             w.writeheader(); w.writerows(rows)

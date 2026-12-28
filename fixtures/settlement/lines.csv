@@ -1,0 +1,4 @@
+event_id,batch_id,order_id,period,kind,amount,currency
+L1,B01,0001,2026-01,collection,300.00,MAD
+L2,B01,0001,2026-01,eligible_fee,30.00,MAD
+L3,B01,0001,2026-01,courier_paid_refund,40.00,MAD

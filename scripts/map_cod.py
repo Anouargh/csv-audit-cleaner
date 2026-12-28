@@ -73,10 +73,9 @@ def stage(path, target, spec, fields, statuses):
     with target.open("x", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(fields)
-        for row in reader:
-            if len(records) >= audit.MAX_ROWS:
-                raise ValueError("too many rows")
-            records.append({"source_end_line": reader.line_num})
+        metadata = {}
+        for line, row in audit.csv_records(reader, metadata):
+            records.append({"source_end_line": line})
             # Keep even malformed rows in the audit so a shared key is quarantined.
             key = row[indices[0]] if indices[0] < len(row) else ""
             key = key if audit.ID.fullmatch(key) else ""
@@ -98,7 +97,7 @@ def stage(path, target, spec, fields, statuses):
                 currency = ""
             writer.writerow([key, other, amount, currency])
     return dict(sha256=hashlib.sha256(data).hexdigest(), header=[header[i] for i in indices],
-                input_rows=len(records), records=records)
+                input_rows=len(records), records=records, **metadata)
 
 
 def classify(source, audited):
