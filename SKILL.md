@@ -1,6 +1,6 @@
 ---
 name: csv-audit-cleaner
-description: Review cash-on-delivery orders against gross courier remittances or compare net settlements by batch. Use canonical CSV, explicit gross or net CSV mapping or the local browser interface for CSV and plain XLSX. Preserve source references and flag discrepancies.
+description: Review cash-on-delivery orders against gross courier remittances or compare net settlements by batch. Use canonical CSV, explicit gross or net CSV mapping or the local browser interface for CSV and plain XLSX. Check one courier CSV for missing evidence or a narrowly supported text PDF invoice for printed arithmetic. Preserve source references and flag discrepancies; never infer an independent bank payout.
 ---
 
 # CSV Audit Cleaner — COD
@@ -10,6 +10,10 @@ Choose the workflow from the evidence. Confirm gross versus net before processin
 ## Local browser option
 
 For interactive CSV or plain XLSX review, follow the [local interface guide](README.md#open-the-local-interface). Start `scripts/local_ui.py` with Python on the user's trusted computer only. Never forward the port or share the session URL. CSV works without optional packages. Excel requires openpyxl 3.1.5, a visible worksheet explicitly selected for each input, canonical headers and text IDs. Do not install dependencies without approval. Custom gross and net mapping is text-only. Keep the actual reports and sources.json together privately. Match worksheet rows to CSV lines and distinguish original and converted hashes. Stop on fatal errors and resolve provisional exceptions. Close the tab and stop the server after review.
+
+## One text PDF invoice
+
+Follow the [invoice contract](references/invoice.md) in **Check a PDF invoice** or run `scripts/invoice.py`. Select the fixed six-column positioned table only for matching coordinates, or the explicit English or French pipe layout. Never infer columns from customer text. Require exact page structure, labels, month, currency, decimal and confirmation of full deliveries with delivery fees only. Stop on incomplete evidence or unexplained differences. A match checks document arithmetic only. Never create independent records from this source. Request original orders, adjustments and independent payout evidence. Do not expose personal fields or install the optional parser without approval.
 
 ## One courier CSV
 

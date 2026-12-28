@@ -16,6 +16,7 @@ import audit_cod
 import import_net
 import map_cod
 import readiness
+import invoice
 import workbook
 
 HERE = Path(__file__).resolve().parent
@@ -168,7 +169,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         if (not self.valid() or self.headers.get("Origin") != self.server.origin
-                or self.path not in ("/run", "/sheets", "/inspect", "/readiness")
+                or self.path not in ("/run", "/sheets", "/inspect", "/readiness", "/invoice")
                 or not secrets.compare_digest(self.headers.get("X-Session", "").encode(),
                                               self.server.token.encode())
                 or self.headers.get("Content-Type") != "application/json"
@@ -179,7 +180,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(413)
         try:
             data = json.loads(self.rfile.read(int(sizes[0])).decode("utf-8"))
-            if self.path == "/readiness":
+            if self.path == "/invoice":
+                if data["type"] != "pdf" or data["confirmed"] is not True:
+                    raise workbook.InputError("Choose a PDF and confirm full deliveries.")
+                result = invoice.inspect(attachment(data), data["layout"], data["decimal"],
+                                         data["currency"], data["period"])
+            elif self.path == "/readiness":
                 if data["type"] != "csv":
                     raise workbook.InputError("Choose CSV or TSV for this check.")
                 try:
