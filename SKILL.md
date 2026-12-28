@@ -9,7 +9,15 @@ Use this skill to produce a reproducible, inspectable reconciliation, not to gue
 
 1. Read [input contract](references/input-contract.md). Confirm the order ID, event ID, currency, meaning of status, and whether payments are gross COD principal rather than net amounts after fees. If source headers differ, map them explicitly into separate canonical copies after agreeing on ambiguous fields. Never convert identifiers into numbers or infer a missing amount, currency, or status.
 2. For sensitive records use only the user's authorized local workflow. Do not send files, rows, or even audit logs to external models/services absent authorization. Use synthetic fixtures when testing. Never overwrite inputs.
-3. Run the bundled Python script in a fresh private output directory:
+3. For noncanonical CSV, copy [the mapping example](fixtures/mapping.json) and confirm exact headers, delimiter and decimal separator per file, status translations, currency, major units and gross principal. Never guess. Stop for clarification if any setting is uncertain. Run locally in a fresh private directory, for example with the synthetic exports below.
+
+```sh
+python scripts/map_cod.py --config fixtures/mapping.json --orders fixtures/export-orders.csv --remittances fixtures/export-payments.tsv --out-dir my-new-preview
+```
+
+Keep the configuration and preview private. They can reveal identifiers and amounts. On exit 2 stop and review provisional issues in `preview.json` against original source lines, or correct CLI usage if no preview was produced. On exit 1 stop and discard partial output. Only after exit 0 and review of the complete preview, run the audit below using `my-new-preview/orders.csv` and `my-new-preview/remittances.csv` with the confirmed currency.
+
+For already canonical files, run the audit directly in a fresh private output directory:
 
 ```sh
 python scripts/audit_cod.py --orders fixtures/orders.csv --remittances fixtures/remittances.csv --currency MAD --out-dir my-new-report

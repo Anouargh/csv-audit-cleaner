@@ -72,7 +72,8 @@ class MappingTests(unittest.TestCase):
             self.append(row)
         source = self.invoke(2)["sources"]["orders"]
         self.assertEqual(source["rejected_rows"], 5)
-        self.assertEqual(source["records"][-1]["raw"][0], "=1+1")
+        self.assertTrue(source["records"][-1]["rejected"])
+        self.assertNotIn("=1+1", (self.out / "preview.json").read_text())
 
     def test_max_amount(self):
         self.append("3;Livré;999999999999,99;MAD")
@@ -117,3 +118,23 @@ class MappingTests(unittest.TestCase):
         self.assertEqual(result["sources"]["remittances"]["rejected_rows"], 2)
         self.assertEqual(result["preview_audit"]["totals"]["remitted"], "0.00")
         self.assertFalse((self.out / "remittances.csv").exists())
+
+    def test_ignored_fields_stay_private_across_quarantine(self):
+        marker = "SYNTHETIC-MOCK-PII-NEVER-COPY"
+        self.orders.write_text(
+            "Commande;État;Montant;Devise;Note\n"
+            f"0001;Livré;200,10;MAD;{marker}-twin\n"
+            f'0001;Unknown;200,10;MAD;"line one\n{marker}-invalid"\n'
+            f"0002;Refusé;150;MAD;{marker}-accepted\n", encoding="utf-8")
+        result = self.invoke(2)
+        self.assertNotIn(marker, json.dumps(result))
+        source = result["sources"]["orders"]
+        self.assertNotIn("Note", source["header"])
+        self.assertEqual((source["accepted_rows"], source["rejected_rows"]), (1, 2))
+        self.assertEqual(source["records"][1],
+                         dict(source_end_line=4, preview_line=3, rejected=True))
+        issues = result["preview_audit"]["issues"]
+        self.assertTrue(any(i.get("line") == 3 and "invalid_status" in i.get("reasons", [])
+                            for i in issues))
+        self.assertIn(dict(source="orders", id="0001", lines=[2, 3],
+                           code="quarantined_id"), issues)

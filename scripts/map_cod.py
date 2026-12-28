@@ -76,7 +76,7 @@ def stage(path, target, spec, fields, statuses):
         for row in reader:
             if len(records) >= audit.MAX_ROWS:
                 raise ValueError("too many rows")
-            records.append({"source_end_line": reader.line_num, "raw": row})
+            records.append({"source_end_line": reader.line_num})
             # Keep even malformed rows in the audit so a shared key is quarantined.
             key = row[indices[0]] if indices[0] < len(row) else ""
             key = key if audit.ID.fullmatch(key) else ""
@@ -97,7 +97,7 @@ def stage(path, target, spec, fields, statuses):
             if not re.fullmatch("[A-Z]{3}", currency):
                 currency = ""
             writer.writerow([key, other, amount, currency])
-    return dict(sha256=hashlib.sha256(data).hexdigest(), header=header,
+    return dict(sha256=hashlib.sha256(data).hexdigest(), header=[header[i] for i in indices],
                 input_rows=len(records), records=records)
 
 
@@ -108,7 +108,6 @@ def classify(source, audited):
         record["preview_line"] = line
         if line in accepted:
             record["accepted_id"] = accepted[line]
-            del record["raw"]
         else:
             record["rejected"] = True
     source.update(accepted_rows=len(accepted), rejected_rows=source["input_rows"] - len(accepted))

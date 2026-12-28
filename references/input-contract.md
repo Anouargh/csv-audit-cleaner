@@ -1,5 +1,7 @@
 # Input contract (MVP 0.1)
 
+These rules apply directly to `audit_cod.py`. For noncanonical CSV, first use the [explicit mapping dry run](../README.md#cod-001-synthetic-mapping-dry-run). It accepts configured headers, status labels, comma/semicolon/tab delimiters and dot/comma decimals. Only a successful complete preview produces canonical copies for this contract.
+
 UTF-8 CSV (optional UTF-8 BOM), comma separated, exact headers in the order shown. One export window and one explicitly selected three-letter currency with two fractional decimal digits. ISO currency name is user-provided, not a validated FX lookup. No locale-dependent numbers, thousands separators, FX, refunds, reversals, negative values, bank transfers, fee deductions, taxes, or mixed currency. Gross COD principal already attributed to each order is required; net courier payout is not equivalent.
 
 Orders:

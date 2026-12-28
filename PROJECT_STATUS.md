@@ -28,3 +28,9 @@ python scripts/audit_cod.py --orders local-reports/map/orders.csv --remittances 
 ```
 
 Both exited 0. Parsed audit.json equaled preview_audit including hashes. MAD 200.10 delivered and remitted, 0.00 outstanding, 150.00 refused face. Synthetic only. No validation of operator declarations, real exports, other Python versions or peak memory. Both source and normalized copies must fit existing limits. Gross principal only. Remote ref refresh returned HTTP 403 during setup. Awaiting independent review.
+
+### COD-001 independent review follow-up
+
+Local development/cod-001 fix 8cd4b3c55dd7424fc77987fc52bda6072401ed29 from f8f191ca2348e47596387f734c02d91e1e401da1. Removed raw row copies and unmapped headers. The formula test now checks rejection and omission instead of requiring raw text. Added a multiline ignored-note regression covering accepted, invalid and quarantined rows. Updated skill and contract guidance.
+
+Clean detached worktree at the fix commit, `python -m unittest discover -s tests` passed 29/29. Repeated the three demo commands above. Both CLIs exited 0 and parsed audit.json matched preview_audit. Mapped IDs and amounts remain private. Independent external suite was not rerun here.
