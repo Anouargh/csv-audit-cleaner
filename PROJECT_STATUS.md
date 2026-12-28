@@ -130,3 +130,28 @@ The independent reviewer accepted COD-007 at e39ce97579d3fb2092857a3785aa4f152ec
 Branch release/v0.5.0-beta changes only the README, release notes, status, synthetic screenshot and social preview. Verify the extracted ZIP with python -m unittest discover -s tests. Candidate CI NOT_RUN. No publication or change to v0.4.0-beta. Real merchant and provider formats remain UNVERIFIED. No bank verification.
 
 Final v0.5 candidate 3854ba03181f30af8a9f44c998cc086227b488f3 independently accepted: 58/58 archive hashes, exact executable/test/fixture match to COD-007, 118/118 tests, and visual checks of synthetic screenshot and social preview. No actual carrier compatibility or bank receipt validated. Release preparation only updated release labels and retained the published v0.4 evidence.
+
+v0.5.0-beta published at 3720b4ee854d8cd9e4568176ef51aa7188e0c67e; all four Python 3.10–3.13 main CI jobs passed.
+
+## COD-008 · development/cod-008 · local candidate
+
+Implementation b9b98584f178cb7d9d9a8212147a908802b8f9c2 uses accepted local 3854ba03181f30af8a9f44c998cc086227b488f3. Published 3720b4ee854d8cd9e4568176ef51aa7188e0c67e was absent locally and GitHub fetch returned HTTP 403. Preserve public v0.5 release wording when integrating, especially README line 3 and RELEASE_NOTES line 1. Local files retain candidate labels. Remote byte equality unverified.
+
+Python 3.12.14 with pypdf 6.21.4 and test-only reportlab 4.4.9 passed 133/133 via python -m unittest discover -s tests (118 prior plus 15 new). The CLI command in references/invoice.md matched EUR 106.03 minus 7.04 to 98.99 on the synthetic two-page fixture. Tests include three one-cent discrepancies, unsupported, hostile and malformed files, no parser, duplicate and ambiguous evidence, privacy, locale and immutable input. Local Chromium exercised the loopback invoice form, result download, mobile width, stale confirmation and wrong decimal. No financial or carrier verification. No real files used.
+
+Only two exact pipe-delimited ASCII text profiles are supported. No OCR or general PDF table recognition. See references/invoice.md for limits and required evidence. Windows, macOS, other Python versions and hosted CI NOT_RUN. Existing CI lacks optional PDF packages and would skip parser-dependent tests. No push, PR or release.
+
+### COD-008 positioned table extension · supersedes 5219869
+
+Implementation 37b2f58ff31123f035772fe4968caf699b2d850b on development/cod-008 adds one exact six-column spatial profile alongside both pipe layouts. Synthetic table.pdf uses repeated headings and footers, proportional fonts, separate text cells and three separately printed totals. No merchant documents or values were used. No carrier or original document support is established.
+
+Python 3.12.14 passed 139/139 via python -m unittest discover -s tests including all previous 133. The documented table CLI and Chromium download matched EUR 256.00 less 13.01 to 242.99 with payment unverified. Chromium checked stale declarations, privacy, narrow viewport and wrong decimal. New adverse tests cover duplicate, missing, shifted, wrapped, unexpected, empty and encrypted content. Original scan and active content controls remain in place. Fixed coordinates and ASCII font limits exclude other layouts. Hosted CI and other platforms remain untested. Local candidate only.
+
+### COD-008 locator correction · supersedes d18af71
+
+Reproduced a page-two structural error incorrectly attributed to page one. Set the current page before validation and clear the preceding logical line. Chromium showed Page 2 without a line or amounts for the shifted second-page fee at y=435. Python 3.12.14 passed 140/140 via python -m unittest discover -s tests including the new page-specific regression. Local only.
+
+
+## v0.6.0-beta release preparation
+
+Independent reviewer accepted 3380611dcd2dfa292c072aa3bfa179269223f7f8: 65/65 archive members and 140/140 tests; five independent PDF locator cases and JavaScript display checks passed, as did the nine prior adverse groups. The source archive contains synthetic data only. Release preparation updates public version labels, release notes, skill discovery metadata and CI dependency pins so PDF tests are exercised in the supported Python matrix; all reviewed executable/test/fixture files are preserved. Hosted v0.6 CI results are not yet recorded. No real carrier format or bank payment verified.

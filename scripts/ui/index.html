@@ -14,6 +14,7 @@
 <form id="form" autocomplete="off">
 <h2>1 &nbsp; Choose your records</h2>
 <label>Review type<select id="mode">
+<option value="invoice">Check a PDF invoice</option>
 <option value="readiness">Check one CSV · what else do I need?</option>
 <option value="gross">Gross · canonical orders and payments</option>
 <option value="mapped">Gross · custom CSV with mapping JSON</option>
@@ -24,6 +25,14 @@
 <fieldset id="format" hidden disabled>
 <label>Encoding<select id="encoding" required><option value="">Choose…</option><option value="utf-8-sig">UTF-8 / BOM</option><option value="cp1252">Windows-1252</option><option value="cp1256">Windows-1256</option></select></label>
 <label>Delimiter<select id="delimiter" required><option value="">Choose…</option><option value="comma">Comma</option><option value="semicolon">Semicolon</option><option value="tab">Tab</option></select></label>
+</fieldset>
+<fieldset id="paper" disabled hidden>
+<label>Printed layout<select id="layout" required><option value="">Choose…</option>
+<option value="table">Positioned table · 6 columns</option>
+<option value="en">Shipment|Customer|Status|COD|Delivery fee</option>
+<option value="fr">Envoi|Client|Statut|Montant|Frais de livraison</option></select></label>
+<p id="footerHint"></p>
+<label>Decimal mark<select id="mark" required><option value="">Choose…</option><option value="dot">Dot</option><option value="comma">Comma</option></select></label>
 </fieldset>
 <fieldset id="declarations">
 <h2>2 &nbsp; Confirm the details</h2>

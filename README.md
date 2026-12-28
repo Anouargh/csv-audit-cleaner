@@ -1,8 +1,18 @@
-# CSV Audit Cleaner · Check one CSV before comparing courier payouts
+# CSV Audit Cleaner · Check invoices and courier settlement evidence
 
-**v0.5.0-beta** · Python 3.10+ · [Release notes](RELEASE_NOTES.md) · [MIT license](LICENSE)
+**v0.6.0-beta** · Python 3.10+ · [Release notes](RELEASE_NOTES.md) · [MIT license](LICENSE)
 
 Have a courier export but no payout statement? **Check one CSV** gives you a local checklist of records to request and source lines to inspect. It never calculates a settlement from one file or confirms a bank payment.
+
+## Check a PDF invoice · experimental
+
+**English** — In the local interface choose **Check a PDF invoice**. Follow the [installation and synthetic walkthrough](references/invoice.md) for optional pypdf 6.21.4. Try the [two-page invoice](fixtures/invoice/table.pdf) with **Positioned table**, Dot, EUR and July 2031. One fixed six-column format and two pipe layouts are supported. A match checks printed arithmetic only. Request independent orders, adjustments and payouts.
+
+**Français** — Choisissez **Check a PDF invoice** et suivez [l’exemple fictif](references/invoice.md). Pour le tableau à six colonnes, choisissez **Positioned table**, Dot, EUR et juillet 2031. Deux formats avec séparateurs sont aussi disponibles. Vérifiez les montants imprimés puis demandez les commandes, ajustements et preuves de versement. Aucun scan ni paiement vérifié.
+
+**العربية** — اختر **Check a PDF invoice** واتبع [المثال الافتراضي](references/invoice.md). لجدول المثال ذي الأعمدة الستة اختر **Positioned table** ثم Dot وEUR ويوليو 2031. يتوفر أيضًا تنسيقان بفواصل نصية. لا يدعم الفحص الصور الممسوحة. تطابق الحسابات لا يثبت الدفع. اطلب سجلات الطلبات والتسويات وإثبات التحويل بشكل مستقل.
+
+![Synthetic invoice check showing matching arithmetic and clearly unverified payment.](docs/assets/pdf-invoice.png)
 
 ## Quick start
 

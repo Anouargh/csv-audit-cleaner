@@ -1,3 +1,11 @@
+# v0.6.0-beta · Release notes
+
+**Check a PDF invoice** locally for three narrowly defined text layouts: two explicit pipe layouts and one fixed six-column positioned table. The optional pinned pypdf parser checks printed gross, delivery fees and expected net using exact minor units. It supports repeated headings and footers across pages and gives scoped page/line findings; incomplete inputs suppress amounts.
+
+- [Try the synthetic two-page example](references/invoice.md). EUR 256.00 collected less EUR 13.01 fees leaves EUR 242.99 expected. A match checks document arithmetic only.
+- No OCR, general PDF table recognition, unsupported adjustments, or independent payout verification. No actual merchant records are included. Carrier compatibility remains **UNVERIFIED**.
+- 140 independent synthetic tests passed; source documents remain private and local.
+
 # v0.5.0-beta · Release notes
 
 **Check one CSV** in the local browser or run `scripts/readiness.py` to see what evidence is still needed. The downloadable checklist includes a file hash, structural findings and flagged physical lines. It omits raw headers and cell values. A single file never produces a settlement.
