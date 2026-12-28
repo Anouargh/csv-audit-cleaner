@@ -1,16 +1,31 @@
-# CSV Audit Cleaner · Map courier CSVs and check net payouts locally
+# CSV Audit Cleaner · Check one CSV before comparing courier payouts
 
-**v0.4.0-beta** · Python 3.10+ · [Release notes](RELEASE_NOTES.md) · [MIT license](LICENSE)
+**v0.5.0-beta** · Python 3.10+ · [Release notes](RELEASE_NOTES.md) · [MIT license](LICENSE)
 
-How much did your courier collect, deduct and pay? Match three separate CSVs in your browser — orders, courier detail and a payout statement. Choose columns and label meanings yourself, preview the records and confirm the comparison. No JSON editing or internet connection is required.
+Have a courier export but no payout statement? **Check one CSV** gives you a local checklist of records to request and source lines to inspect. It never calculates a settlement from one file or confirms a bank payment.
 
 ## Quick start
 
-1. From the extracted folder, run `py -3 scripts/local_ui.py` on Windows or `python3 scripts/local_ui.py` on macOS or Linux. Open the entire printed address on the same computer. Keep it private.
-2. Choose **Net · map CSV columns visually**. Follow the [guided example](references/net-import.md) with [orders](fixtures/net-import/orders.csv), [movement detail](fixtures/net-import/lines.csv) or [shipment detail](fixtures/net-import/wide.csv), and [reported payouts](fixtures/net-import/payouts.csv). Choose exactly one detail file.
-3. For this synthetic example, confirm January 2026, MAD and complete coverage. Review the preview before confirming. MAD 300 collected less 30 in fees and 40 in courier-paid refunds leaves 230 expected. The statement shows 200 paid, so **MAD 30 remains outstanding**. Stop the server with Ctrl+C.
+1. From the extracted folder, run `py -3 scripts/local_ui.py` on Windows or `python3 scripts/local_ui.py` on macOS or Linux. Open the full address on the same computer. Keep it private.
+2. Select **Check one CSV · what else do I need?** Try [waybills.csv](fixtures/readiness/waybills.csv), a synthetic example. Choose **UTF-8 / BOM** and **Comma**, then **Check evidence**.
+3. Select **Download checklist** to save the [evidence checklist](references/readiness.md). For this example, request a store order ledger, itemized fees and refunds, and an independent payout statement. Stop the local server with Ctrl+C when finished.
 
-**Scope.** Map one month and one two-decimal currency at a time. Long CSVs have one movement per row. Wide CSVs have one shipment per row with separate collection, fee and refund amounts, including explicit zeros for absent deductions. Both require stable IDs, full collections for delivered orders and independent payment records. Aggregate-only reports cannot establish these links. No carrier format has been verified. The comparison cannot verify bank receipts. All examples and tests use synthetic records.
+**Français** — Lancez la commande ci-dessus et ouvrez l’adresse locale. Choisissez **Check one CSV**, sélectionnez le fichier fictif `waybills.csv`, puis **UTF-8 / BOM**, **Comma** et **Check evidence**. La liste indique les justificatifs à demander. Elle ne confirme aucun versement.
+
+**العربية** — شغّل الأمر أعلاه وافتح العنوان المحلي. اختر **Check one CSV** وحدّد ملف المثال الافتراضي `waybills.csv`، ثم اختر **UTF-8 / BOM** و**Comma** واضغط **Check evidence**. تعرض القائمة المستندات المطلوبة ولا تؤكد وصول أي دفعة.
+
+![Local check of two synthetic waybills. The checklist asks for separate delivery and payment evidence, itemized deductions and a settlement month.](docs/assets/check-one-csv.png)
+
+We privately checked the original public ALMA Courier educational worksheet with fictional data. Its allocated receipt could not establish an independent payout. The worksheet is excluded from this package. **Actual merchant exports and carrier compatibility remain UNVERIFIED.**
+
+## Compare three separate records
+
+Once you have orders, courier detail and reported payouts, use the local interface to map and review them. No JSON editing or internet connection is required.
+
+1. Choose **Net · map CSV columns visually**. Follow the [guided example](references/net-import.md) with [orders](fixtures/net-import/orders.csv), [movement detail](fixtures/net-import/lines.csv) or [shipment detail](fixtures/net-import/wide.csv), and [reported payouts](fixtures/net-import/payouts.csv). Choose exactly one detail file.
+2. For this synthetic example, confirm January 2026, MAD and complete coverage. Review the preview before confirming. MAD 300 collected less 30 in fees and 40 in courier-paid refunds leaves 230 expected. The statement shows 200 paid, so **MAD 30 remains outstanding**. Stop the server with Ctrl+C.
+
+**Scope.** Map one month and one two-decimal currency at a time. Long CSVs have one movement per row. Wide CSVs have one shipment per row with separate collection, fee and refund amounts, including explicit zeros for absent deductions. Both require stable IDs, full collections for delivered orders and independent payment records. Aggregate-only reports cannot establish these links. No carrier format has been verified. The comparison cannot verify bank receipts. The bundled examples use synthetic records.
 
 ![Local mapping wizard showing synthetic courier columns, explicit choices for movement type and amount, and a separate payout statement.](docs/assets/visual-mapping.png)
 

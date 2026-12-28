@@ -112,3 +112,21 @@ Branch `release/v0.4.0-beta` from COD-006 `23a6074fa89fa883cd86853e85207b7e99c5c
 - Fresh Linux worktree with Python 3.12.14 and openpyxl 3.1.5 passed `python -m unittest discover -s tests` (108/108). The four README commands exited 0 and local README links resolved. Reviewed the original 1360 × 1697 synthetic Chromium screenshot and new 1280 × 640 preview locally. No live GitHub rendering or carrier validation.
 
 - Independent COD-006 review subsequently accepted 49/49 members, 108/108 suite tests plus 9 additional wide-format adverse cases. Final release-candidate review verified 50/50 archive member hashes, unchanged executable/test/fixture bytes and 108/108 tests. Independent graphical Chromium NOT_RUN; Codex observed the graphical flow. Provider and bank verification remain out of scope.
+
+v0.4.0-beta was published at 6d76d8a6656eadcf433441b38d4ab221dbdf40b8 after all four GitHub Actions Python 3.10–3.13 jobs passed.
+
+## COD-007 local evidence check
+
+Branch `development/cod-007`, implementation 11e9b4a7731de3a2ae00b6e1eebdf9ec6c516161. The coordinator reported public v0.4.0-beta at 6d76d8a6656eadcf433441b38d4ab221dbdf40b8. That object was unavailable locally. All 50 files matched the local candidate archive at bf8c0ef7cd7087a88623bde948b1280977d1942b (ZIP SHA-256 39259917965011317306c83fa25c43d3163fa959449aec5b064dd1cb61d7051b). Differences from public main are unknown. The local baseline still carried candidate labels and pending review evidence.
+
+Linux Python 3.12.14, `python -m unittest discover -s tests` passed 108/108 baseline and 118/118 clean candidate. The [one-CSV CLI example](references/readiness.md) returned 2 with a missing-evidence checklist. Ran `python scripts/local_ui.py` with headless Chromium. Verified synthetic waybill findings, stale-result removal, wrong delimiter, 390px width, prior gross, XLSX, visual mapping and saved mapping workflows.
+
+Privately checked the educational ALMA worksheet in Chromium. Library text restored to CSV bytes with the parser index removed and CRLF line endings matched the supplied 230 bytes and SHA-256 67b07dc7f60242385e6118d4db958de88105bd55cb91d716e6cafe59d8350866 before and after input. Ten columns, one fictional row, blank field at line 2, needs_evidence. No worksheet copy included. The independent synthetic three-file PKR example passed the original CLI and browser confirmation paths with 3,600 expected, 3,450 recorded and 150 unexplained. No bank verification, real merchant exports, verified provider support, physical devices, hosted CI or publication.
+
+## v0.5.0-beta candidate · local only
+
+The independent reviewer accepted COD-007 at e39ce97579d3fb2092857a3785aa4f152ecee7d2 after matching 57/57 files, rerunning 118/118 tests and checking seven adverse groups. CLI and HTTP agreed on the privately checked ALMA educational worksheet (10 columns, one fictional row). The worksheet stayed unchanged and is excluded. The synthetic waybill check requests separate evidence. The complete synthetic example compares PKR 3,600 expected with 3,450 recorded and leaves 150 unexplained.
+
+Branch release/v0.5.0-beta changes only the README, release notes, status, synthetic screenshot and social preview. Verify the extracted ZIP with python -m unittest discover -s tests. Candidate CI NOT_RUN. No publication or change to v0.4.0-beta. Real merchant and provider formats remain UNVERIFIED. No bank verification.
+
+Final v0.5 candidate 3854ba03181f30af8a9f44c998cc086227b488f3 independently accepted: 58/58 archive hashes, exact executable/test/fixture match to COD-007, 118/118 tests, and visual checks of synthetic screenshot and social preview. No actual carrier compatibility or bank receipt validated. Release preparation only updated release labels and retained the published v0.4 evidence.

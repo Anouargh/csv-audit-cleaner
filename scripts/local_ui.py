@@ -15,6 +15,7 @@ import tempfile
 import audit_cod
 import import_net
 import map_cod
+import readiness
 import workbook
 
 HERE = Path(__file__).resolve().parent
@@ -167,7 +168,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         if (not self.valid() or self.headers.get("Origin") != self.server.origin
-                or self.path not in ("/run", "/sheets", "/inspect")
+                or self.path not in ("/run", "/sheets", "/inspect", "/readiness")
                 or not secrets.compare_digest(self.headers.get("X-Session", "").encode(),
                                               self.server.token.encode())
                 or self.headers.get("Content-Type") != "application/json"
@@ -178,7 +179,14 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(413)
         try:
             data = json.loads(self.rfile.read(int(sizes[0])).decode("utf-8"))
-            if self.path == "/inspect":
+            if self.path == "/readiness":
+                if data["type"] != "csv":
+                    raise workbook.InputError("Choose CSV or TSV for this check.")
+                try:
+                    result = readiness.inspect(attachment(data), data["encoding"], data["delimiter"])
+                except (ValueError, csv.Error):
+                    raise workbook.InputError("Check encoding, delimiter, unique headers and CSV limits.") from None
+            elif self.path == "/inspect":
                 result = inspect_csv(data)
             elif self.path == "/sheets":
                 result = {"sheets": workbook.read(attachment(data), None)}

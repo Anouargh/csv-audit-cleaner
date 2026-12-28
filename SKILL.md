@@ -11,6 +11,10 @@ Choose the workflow from the evidence. Confirm gross versus net before processin
 
 For interactive CSV or plain XLSX review, follow the [local interface guide](README.md#open-the-local-interface). Start `scripts/local_ui.py` with Python on the user's trusted computer only. Never forward the port or share the session URL. CSV works without optional packages. Excel requires openpyxl 3.1.5, a visible worksheet explicitly selected for each input, canonical headers and text IDs. Do not install dependencies without approval. Custom gross and net mapping is text-only. Keep the actual reports and sources.json together privately. Match worksheet rows to CSV lines and distinguish original and converted hashes. Stop on fatal errors and resolve provisional exceptions. Close the tab and stop the server after review.
 
+## One courier CSV
+
+Use the [readiness check](references/readiness.md) before mapping when only one source is available. Ask for the encoding and delimiter. Review flags by original physical line and explain which additional ledgers the merchant needs. Never treat matching headers as provider validation, allocate a cycle summary or count an allocated receipt as proof of payment. Do not upload data or infer missing facts.
+
 ## Custom net CSV import
 
 For custom net reports use [the import guide](references/net-import.md) with `scripts/import_net.py` or the net mapping UI. Offer the visual mapping wizard for users without JSON. Require explicit column assignments, ignored fields, conventions and label meanings. In shipment layout require explicit zeros for absent deductions. Warn that saving mappings includes source headers and labels. Require distinct orders, posted transaction detail and executed payout evidence. Confirm the mapping, ignored columns, month, currency, deductions and full coverage. Stop on ambiguity or incomplete evidence. Review import.json with the user before confirming the exact digest. A clean preview alone does not authorize a settlement conclusion. Keep exceptions.txt private. Named provider templates are unverified.

@@ -57,3 +57,5 @@ a{display:inline-block;text-decoration:none;margin:4px 6px 0 0;color:#006b60}
 .steps .done::after{content:" ✓"}
 .layout>*{min-width:0}
 @media(max-width:550px){#wizard{padding:14px}.steps button{font-size:12px;padding:7px}.choices{grid-template-columns:1fr}}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+#result li{margin:12px 0;color:#29465b}
