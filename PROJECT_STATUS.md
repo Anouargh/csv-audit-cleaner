@@ -13,3 +13,18 @@ Goal: make the canonical CSV audit more accessible to global users without weake
 4. Run the original 14 tests and all new tests from clean checkout plus a documented end-to-end demo. Report actual results and limitations. Deliver a feature branch and draft PR for review, not a merge.
 
 Budget: zero paid services, no external API, no real records. Later work (not this task): net settlement/fees and refunds with separate contract; optional spreadsheet ingestion; security/license review; public release only after owner approval.
+
+## COD-001 review evidence
+
+Branch `development/cod-001` from local origin/main `6c82572b8686fd82563690f4c77dbf055614df1b`.
+Implementation and fixtures at `e0a660531d9355dc34246ef1a01d5f57e09f17fb`. This follow-up records evidence only.
+
+Python 3.12.14, clean detached worktree, `python -m unittest discover -s tests -v` passed 28/28 (14 unchanged regressions and 14 mapper CLI tests). Explicit multilingual mappings, BOM, three delimiters, exact decimals, zero-prefixed IDs, multiline provenance, malformed input, formulas, duplicate and shared-ID quarantine passed. Provisional runs withhold canonical files.
+
+```sh
+mkdir -m 700 local-reports
+python scripts/map_cod.py --config fixtures/mapping.json --orders fixtures/export-orders.csv --remittances fixtures/export-payments.tsv --out-dir local-reports/map
+python scripts/audit_cod.py --orders local-reports/map/orders.csv --remittances local-reports/map/remittances.csv --currency MAD --out-dir local-reports/audit
+```
+
+Both exited 0. Parsed audit.json equaled preview_audit including hashes. MAD 200.10 delivered and remitted, 0.00 outstanding, 150.00 refused face. Synthetic only. No validation of operator declarations, real exports, other Python versions or peak memory. Both source and normalized copies must fit existing limits. Gross principal only. Remote ref refresh returned HTTP 403 during setup. Awaiting independent review.
