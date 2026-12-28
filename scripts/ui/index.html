@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CSV Audit Cleaner · Local review</title>
 <link rel="stylesheet" href="/style.css">
+<script src="/wizard.js" defer></script>
 <script src="/app.js" defer></script>
 <header><div><strong><span class="logo">✓</span> CSV Audit Cleaner</strong><small>● &nbsp; Local session</small></div></header>
 <main>
@@ -15,7 +16,9 @@
 <label>Review type<select id="mode">
 <option value="gross">Gross · canonical orders and payments</option>
 <option value="mapped">Gross · custom CSV with mapping JSON</option>
-<option value="net">Net · settlement by batch</option></select></label>
+<option value="net">Net · settlement by batch</option>
+<option value="wizard">Net · map CSV columns visually</option>
+<option value="import">Net · custom CSV with mapping JSON</option></select></label>
 <p id="hint"></p><div id="files"></div>
 <h2>2 &nbsp; Confirm the details</h2>
 <div class="pair"><label>Currency<input required id="currency" placeholder="MAD" pattern="[A-Z]{3}" maxlength="3"></label>
@@ -25,6 +28,6 @@
 <label class="check net"><input type="checkbox" id="deductions">Only eligible fees and courier-paid refunds are deducted.</label>
 <button id="run">Run review →</button>
 </form>
-<div><section id="result" aria-live="polite"></section>
+<div><div id="wizard" hidden></div><section id="result" aria-live="polite"></section>
 <p class="privacy">Keep downloads private. Reports contain IDs and amounts. This tool does not verify bank receipts.</p></div>
 </div></main></html>

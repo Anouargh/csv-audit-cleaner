@@ -1,0 +1,4 @@
+Movement,Run,Store ref,Month,Entry,Posted,Value,CCY,Waybill
+L1,B01,0001,2026-01,Cash,Y,300.00,MAD,AW1
+L2,B01,0001,2026-01,Service,Y,30.00,MAD,AW1
+L3,B01,0001,2026-01,Customer return paid by courier,Y,40.00,MAD,AW1

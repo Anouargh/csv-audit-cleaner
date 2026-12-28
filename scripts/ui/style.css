@@ -45,3 +45,15 @@ summary{cursor:pointer;font-weight:600}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;max-height:280px;overflow:auto}
 a{display:inline-block;text-decoration:none;margin:4px 6px 0 0;color:#006b60}
 @media(max-width:850px){.layout{grid-template-columns:100%}header div,main{padding:0 14px}form,#result{padding:16px}.cards{grid-template-columns:repeat(2,1fr)}header div{font-size:16px}small{font-size:12px}.intro{margin:22px 0}}
+#wizard{background:white;border:1px solid #dce5ea;border-radius:18px;padding:22px;margin-bottom:16px;min-width:0}
+#wizard p{font-size:14px;margin:10px 0}
+#wizard h3{font-size:16px;margin:16px 0 0;border-top:1px solid #dae5ed;padding-top:12px}
+#wizard button,#result button{margin:8px 0;color:#006b60}
+#wizard [role=status]{color:#894200}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px}
+.choices label{margin:4px 0;overflow-wrap:anywhere;unicode-bidi:isolate}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+#wizard button[aria-pressed=true],#result button:first-of-type{background:#006b60;color:white}
+.steps .done::after{content:" ✓"}
+.layout>*{min-width:0}
+@media(max-width:550px){#wizard{padding:14px}.steps button{font-size:12px;padding:7px}.choices{grid-template-columns:1fr}}

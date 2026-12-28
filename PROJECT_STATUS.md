@@ -86,3 +86,29 @@ GitHub Actions **NOT_RUN**. Parsed workflow YAML and checked the 3.10–3.13 mat
 Branch `release/v0.3.0-beta` from bbfd6dc6f6f74648e9aa468b68b5e74982c7c661. Documentation and assets at 4f0d1519088ac0dc3297a7357a4022233d18da0e. This follow-up records evidence only. Scripts, UI code, tests, fixtures, gross diagrams, workflow and MIT license are unchanged.
 
 Clean Linux worktree, Python 3.12.14 and openpyxl 3.1.5. `python -m unittest discover -s tests` passed 70/70. All four README CLI commands exited 0. All local README links resolved. Inspected the 1340 × 1051 synthetic Chromium capture and the 1280 × 640 social preview against batch B01 (MAD 300 gross, 30 fees, 40 refunds, 230 expected, 200 paid, 30 outstanding). GitHub Actions **NOT_RUN**. No remote publication or live GitHub rendering verified. Pending final release decision.
+
+## COD-005 local review
+
+Branch `development/cod-005` from ff07f01d0b5a79196aacf7f077981bd5fb64a1c5. Implementation aefb9034ffc9887038e3dc823a996d4d149a9610. The coordinator identified published v0.3.0-beta as 9efee564e2686000dd6ef7f2d473d4e56ddbaded. That object was unavailable locally. Updated the two release labels from the supplied history. No remote changes.
+
+Clean Linux worktree, Python 3.12.14, `python -m unittest discover -s tests` passed 96/96 (70 previous and 26 new). Replayed all README commands and the [custom net CLI example](references/net-import.md) with preview and digest confirmation. Canonical and imported batches and totals matched exactly. MAD 300 collected less 30 fees and 40 courier refunds, 230 expected, 200 recorded, 30 outstanding. A mixed-locale regression exposed acceptance of dot decimals in comma mode during development. Explicit whole-digit validation fixed it.
+
+Ran `python scripts/local_ui.py` in headless Chromium. Verified custom net preview, confirmation, downloaded settlement, incomplete coverage block and existing gross CSV, mapping, XLSX, worksheet reset and hidden-column checks. Synthetic long-format CSV only. Provider templates UNVERIFIED. No live bank, customer, Windows, macOS or hosted CI testing. No publication.
+
+## COD-006 local review
+
+Branch `development/cod-006` from 52c68fa6c69d4a06d6c8b0f6b023e250bac6e511. Implementation 8fe1e6836b14eb9b1ff72be0e01aa02390b1c523. Baseline COD-005 archive SHA-256 b4bdc615b6ab7b9b5c6c178e7106bca9b3b5c7c5cbe857ed66043cfe78074853 passed 96/96 after fresh extraction. Clean candidate worktree, Linux Python 3.12.14, `python -m unittest discover -s tests` passed 108/108. New HTTP tests cover authenticated inspection, header and label limits, privacy, duplicate assignments, explicit zero deductions, locale, invalid evidence, stale settings and shipment lineage.
+
+Ran `python scripts/local_ui.py` with local headless Chromium and synthetic CSVs. Mapped three files from scratch without JSON for movement rows at 1360px and shipment rows at 390px. Confirmed by keyboard, downloaded both settlements (MAD 30 outstanding), saved and reused each mapping. Changing decimal settings cleared old downloads and coverage. Duplicate assignments were blocked and an HTML-like header rendered as text. Earlier gross, XLSX and saved-JSON flows also passed. The screenshot and local Playwright harness were kept outside the source tree.
+
+The editor shows selected labels locally. Selecting the wrong category may display sensitive text. A saved mapping intentionally contains source headers and labels. No provider compatibility verified. No physical device, live data, bank, remote CI or independent security testing. No publication.
+
+## v0.4.0-beta local release candidate
+
+Branch `release/v0.4.0-beta` from COD-006 `23a6074fa89fa883cd86853e85207b7e99c5cf00`. Documentation and assets at `e8292d0f425195dc7a50f896ec7d3816593d9f41`. This follow-up records evidence. Only README.md, RELEASE_NOTES.md, PROJECT_STATUS.md, the visual mapping screenshot and the social preview differ from COD-006.
+
+- The coordinator confirmed public v0.3 CI passed on Python 3.10–3.13. Independent COD-005 review accepted 96 suite tests plus 10 adverse cases.
+- COD-006 reported 108/108 local tests. Independent review pending at packaging. Candidate GitHub Actions **NOT_RUN**. No remote publication.
+- Fresh Linux worktree with Python 3.12.14 and openpyxl 3.1.5 passed `python -m unittest discover -s tests` (108/108). The four README commands exited 0 and local README links resolved. Reviewed the original 1360 × 1697 synthetic Chromium screenshot and new 1280 × 640 preview locally. No live GitHub rendering or carrier validation.
+
+- Independent COD-006 review subsequently accepted 49/49 members, 108/108 suite tests plus 9 additional wide-format adverse cases. Final release-candidate review verified 50/50 archive member hashes, unchanged executable/test/fixture bytes and 108/108 tests. Independent graphical Chromium NOT_RUN; Codex observed the graphical flow. Provider and bank verification remain out of scope.

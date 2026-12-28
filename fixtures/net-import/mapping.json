@@ -1,0 +1,21 @@
+{
+  "orders": {
+    "encoding":"utf-8-sig", "delimiter":";", "decimal":",", "grouping":"none",
+    "columns":{"order_id":"Store ref","status":"Fulfilment","amount":"Value","currency":"CCY","period":"Month"},
+    "ignore":["Note"],
+    "status":{"Handed over":"delivered","Declined":"refused"}
+  },
+  "lines": {
+    "encoding":"utf-8-sig", "delimiter":",", "decimal":".", "grouping":"none",
+    "columns":{"event_id":"Movement","batch_id":"Run","order_id":"Store ref","period":"Month","kind":"Entry","status":"Posted","amount":"Value","currency":"CCY"},
+    "ignore":["Waybill"],
+    "status":{"Y":"posted"},
+    "kind":{"Cash":"collection","Service":"eligible_fee","Customer return paid by courier":"courier_paid_refund"}
+  },
+  "payouts": {
+    "encoding":"utf-8-sig", "delimiter":",", "decimal":".", "grouping":"none",
+    "columns":{"payout_id":"Transfer reference","batch_id":"Run","period":"Month","status":"State","amount":"Net sent","currency":"CCY"},
+    "ignore":[],
+    "status":{"Sent":"paid"}
+  }
+}
