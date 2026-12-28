@@ -1,0 +1,13 @@
+{
+  "currency": "MAD",
+  "basis": "gross_cod_principal",
+  "statuses": {"Livré": "delivered", "Refusé": "refused"},
+  "orders": {
+    "delimiter": ";", "decimal": ",",
+    "columns": {"order_id": "Commande", "status": "État", "amount": "Montant", "currency": "Devise"}
+  },
+  "remittances": {
+    "delimiter": "\t", "decimal": ".",
+    "columns": {"event_id": "Evento", "order_id": "Pedido", "amount": "Importe", "currency": "Moneda"}
+  }
+}

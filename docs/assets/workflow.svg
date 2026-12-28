@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="324" viewBox="0 0 1280 324" role="img" aria-labelledby="title desc" font-family="DejaVu Sans, sans-serif">
+<title id="title">From CSV exports to a local report</title>
+<desc id="desc">Map noncanonical orders and courier payments explicitly. Audit by ID and inspect the ledger and exceptions.</desc>
+<rect x="0" y="0" width="1280" height="324" rx="0" fill="#10273d"/>
+<text x="36" y="52" font-size="22" fill="#66e4c9" font-weight="700">LOCAL WORKFLOW</text>
+<text x="820" y="52" font-size="24" fill="#c4d9e6" font-weight="400">Gross COD principal only</text>
+<rect x="36" y="86" width="270" height="204" rx="16" fill="#1b3952"/>
+<text x="56" y="126" font-size="22" fill="#66e4c9" font-weight="700">01</text>
+<text x="56" y="176" font-size="28" fill="#ffffff" font-weight="700">Source CSVs</text>
+<text x="56" y="226" font-size="24" fill="#c4d9e6" font-weight="400">Orders + courier</text>
+<text x="56" y="258" font-size="24" fill="#c4d9e6" font-weight="400">remittances</text>
+<path d="M320 177 l11 11 -11 11" fill="none" stroke="#66e4c9" stroke-width="5"/>
+<rect x="348" y="86" width="270" height="204" rx="16" fill="#1b3952"/>
+<text x="368" y="126" font-size="22" fill="#66e4c9" font-weight="700">02</text>
+<text x="368" y="176" font-size="28" fill="#ffffff" font-weight="700">Explicit map</text>
+<text x="368" y="226" font-size="24" fill="#c4d9e6" font-weight="400">Choose columns,</text>
+<text x="368" y="258" font-size="24" fill="#c4d9e6" font-weight="400">states and units</text>
+<path d="M632 177 l11 11 -11 11" fill="none" stroke="#66e4c9" stroke-width="5"/>
+<rect x="660" y="86" width="270" height="204" rx="16" fill="#1b3952"/>
+<text x="680" y="126" font-size="22" fill="#66e4c9" font-weight="700">03</text>
+<text x="680" y="176" font-size="28" fill="#ffffff" font-weight="700">Exact audit</text>
+<text x="680" y="226" font-size="24" fill="#c4d9e6" font-weight="400">Match IDs and</text>
+<text x="680" y="258" font-size="24" fill="#c4d9e6" font-weight="400">sum cents</text>
+<path d="M944 177 l11 11 -11 11" fill="none" stroke="#66e4c9" stroke-width="5"/>
+<rect x="972" y="86" width="270" height="204" rx="16" fill="#66e4c9"/>
+<text x="992" y="126" font-size="22" fill="#10273d" font-weight="700">04</text>
+<text x="992" y="176" font-size="28" fill="#10273d" font-weight="700">Review</text>
+<text x="992" y="226" font-size="24" fill="#10273d" font-weight="400">ledger.csv</text>
+<text x="992" y="258" font-size="24" fill="#10273d" font-weight="400">audit.json</text>
+</svg>
