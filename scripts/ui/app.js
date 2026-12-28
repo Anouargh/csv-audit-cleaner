@@ -2,9 +2,9 @@
 const $ = id => document.getElementById(id);
 const token = location.hash.slice(1);
 history.replaceState(null, "", "/");
-const roles = {wizard:["orders","lines","payouts"], import:["orders","lines","payouts","config"], gross:["orders","remittances"], mapped:["orders","remittances","config"],
+const roles = {readiness:["source"], wizard:["orders","lines","payouts"], import:["orders","lines","payouts","config"], gross:["orders","remittances"], mapped:["orders","remittances","config"],
                net:["orders","lines","payouts"]};
-const labels = {orders:"Orders", remittances:"Gross remittances", config:"Mapping JSON",
+const labels = {source:"One CSV or TSV file", orders:"Orders", remittances:"Gross remittances", config:"Mapping JSON",
                 lines:"Collections and deductions", payouts:"Reported payouts"};
 const urls = [];
 let revision = 0;
@@ -59,7 +59,11 @@ function configure() {
   $("period").value="";
   const mode = $("mode").value, visual=mode==="wizard", net = visual || mode === "net" || mode === "import";
   wizard.init(visual);
-  $("run").textContent=(visual||mode==="import")?"Preview import →":"Run review →";
+  const check=mode==="readiness";
+  $("declarations").disabled=$("declarations").hidden=check;
+  $("format").disabled=$("format").hidden=!check;
+  $("encoding").value=$("delimiter").value="";
+  $("run").textContent=check?"Check evidence →":(visual||mode==="import")?"Preview import →":"Run review →";
   $("files").replaceChildren();
   document.querySelectorAll(".net").forEach(el => {
     el.hidden = !net;
@@ -69,13 +73,13 @@ function configure() {
   $("coverage").value = "";
   $("basis").textContent = net ? "Collections are gross COD and payouts are net for this month." :
     "Remittances are gross COD before fees, in the same currency and export window.";
-  $("hint").textContent = visual ? "Select three CSVs, map the columns, then confirm the details." : mode === "import" ? "Three CSVs + JSON · one row per event. Use a separate payout statement." : mode === "mapped" ? "CSV or TSV + JSON. Review the preview before using the copies." :
+  $("hint").textContent = check ? "Check the structure and see which records to request. No balances will be calculated." : visual ? "Select three CSVs, map the columns, then confirm the details." : mode === "import" ? "Three CSVs + JSON · one row per event. Use a separate payout statement." : mode === "mapped" ? "CSV or TSV + JSON. Review the preview before using the copies." :
     "Canonical CSV or plain XLSX · 2 MiB per file. Use text for IDs.";
   for (const role of roles[mode]) {
     const label = add($("files"),"label",labels[role]);
     const input = add(label,"input");
     input.type="file"; input.id=role; input.required=true;
-    input.accept=role==="config"?".json":(visual||mode==="mapped"||mode==="import")?".csv,.tsv":".csv,.xlsx";
+    input.accept=role==="config"?".json":(check||visual||mode==="mapped"||mode==="import")?".csv,.tsv":".csv,.xlsx";
     const holder = add($("files"),"div");
     input.onchange = async () => {
       if (demoActive) {
@@ -85,6 +89,7 @@ function configure() {
       }
       resetDeclarations();
       holder.replaceChildren();
+      if (check) return;
       if (visual) { wizard.reset(role); return; }
       const f = input.files[0];
       if (!f || !/\.xlsx$/i.test(f.name)) return;
@@ -179,6 +184,22 @@ function downloads(reports) {
   }
   if (innerWidth<=850 || $("mode").value==="wizard") root.scrollIntoView();
 }
+function showReadiness(report) {
+  clearResult();
+  const root=$("result");
+  add(root,"span","More evidence needed · no settlement","badge warn");
+  add(root,"h2",report.profile);
+  add(root,"p",report.input_rows+" records · "+report.columns+" columns · Provider compatibility unverified");
+  const list=add(root,"ol");
+  for (const item of report.findings) add(list,"li",item);
+  if (report.flags.length) details("Flagged source lines · first 20",report.flags.slice(0,20),true);
+  details("Source SHA-256",report.sha256);
+  const link=add(root,"a","↓ Download checklist");
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
+  link.download="readiness.json";
+  urls.push(link.href);
+  if (innerWidth<=850) root.scrollIntoView();
+}
 async function submit(example,confirm) {
   message("Checking records","Reading files locally…");
   const current=revision;
@@ -191,6 +212,12 @@ async function submit(example,confirm) {
       data.files[role].sheet=$(role+"Sheet")?.value;
     }
     if (current !== revision) return;
+    if (mode==="readiness") {
+      const report=await post("/readiness",{...data.files.source,encoding:$("encoding").value,
+        delimiter:$("delimiter").value});
+      if (current===revision) showReadiness(report);
+      return;
+    }
     if (mode==="wizard") {
       data.mode="import";
       data.files.config=await attachment(wizard.build());
