@@ -1,22 +1,26 @@
-# CSV Audit Cleaner · Review net courier settlements locally with CSV or XLSX
+# CSV Audit Cleaner · Map courier CSVs and check net payouts locally
 
-**v0.3.0-beta** · Python 3.10+ · [Release notes](RELEASE_NOTES.md) · [MIT license](LICENSE)
+**v0.4.0-beta** · Python 3.10+ · [Release notes](RELEASE_NOTES.md) · [MIT license](LICENSE)
 
-Open the local browser interface to see which cash-on-delivery payments are outstanding. Compare reported payouts with collections after eligible fees and courier-paid refunds, or review gross remittances by order. Trace exceptions back to the source records.
+How much did your courier collect, deduct and pay? Match three separate CSVs in your browser — orders, courier detail and a payout statement. Choose columns and label meanings yourself, preview the records and confirm the comparison. No JSON editing or internet connection is required.
 
-**Try a net example** uses synthetic data. The courier collected MAD 300. After MAD 30 in fees and MAD 40 in refunds, MAD 230 was expected. The reported payment was MAD 200, leaving **MAD 30 outstanding**.
+## Quick start
 
-![Local settlement review for synthetic batch B01 showing MAD 230 expected, 200 paid and 30 outstanding, with report downloads and source references.](docs/assets/net-review.png)
+1. From the extracted folder, run `py -3 scripts/local_ui.py` on Windows or `python3 scripts/local_ui.py` on macOS or Linux. Open the entire printed address on the same computer. Keep it private.
+2. Choose **Net · map CSV columns visually**. Follow the [guided example](references/net-import.md) with [orders](fixtures/net-import/orders.csv), [movement detail](fixtures/net-import/lines.csv) or [shipment detail](fixtures/net-import/wide.csv), and [reported payouts](fixtures/net-import/payouts.csv). Choose exactly one detail file.
+3. For this synthetic example, confirm January 2026, MAD and complete coverage. Review the preview before confirming. MAD 300 collected less 30 in fees and 40 in courier-paid refunds leaves 230 expected. The statement shows 200 paid, so **MAD 30 remains outstanding**. Stop the server with Ctrl+C.
 
-Net review requires [canonical orders, lines and payouts](references/settlement-contract.md) for **one month** and one two-decimal currency. CSV uses the Python standard library. Limited, values-only XLSX support requires optional openpyxl 3.1.5. The tool runs offline and cannot verify bank receipts. Testing has used synthetic records only.
+**Scope.** Map one month and one two-decimal currency at a time. Long CSVs have one movement per row. Wide CSVs have one shipment per row with separate collection, fee and refund amounts, including explicit zeros for absent deductions. Both require stable IDs, full collections for delivered orders and independent payment records. Aggregate-only reports cannot establish these links. No carrier format has been verified. The comparison cannot verify bank receipts. All examples and tests use synthetic records.
 
-## Quick start · Français · العربية
+![Local mapping wizard showing synthetic courier columns, explicit choices for movement type and amount, and a separate payout statement.](docs/assets/visual-mapping.png)
 
-**English** — From the project folder run `python3 scripts/local_ui.py` (Windows: `py -3 scripts/local_ui.py`). Open the full printed address on the same computer and choose **Try a net example**. The synthetic example shows MAD 30 outstanding. Use one two-decimal currency per run. Keep files and the address private. Stop with Ctrl+C.
+### Français
 
-**Français** — Dans le dossier du projet, lancez `python3 scripts/local_ui.py` (Windows : `py -3 scripts/local_ui.py`). Ouvrez l’adresse complète sur le même ordinateur et cliquez sur **Try a net example**. Dans cet exemple fictif, il reste 30 MAD à recevoir. Utilisez une seule devise à deux décimales par analyse. Gardez les fichiers et l’adresse confidentiels. Pour arrêter, appuyez sur Ctrl+C.
+Lancez la commande ci-dessus, ouvrez l’adresse locale et choisissez **Net · map CSV columns visually**. Pour un seul mois et une seule devise à deux décimales, sélectionnez trois CSV distincts (commandes, détail du transporteur et relevé des versements). Associez les colonnes et les statuts, puis vérifiez l’aperçu. Utilisez une ligne par opération ou par envoi avec les montants de collecte, de frais et de remboursement séparés. Les exemples sont fictifs. Aucun format de transporteur n’est validé et l’outil ne vérifie pas les virements bancaires.
 
-**العربية** — من مجلد المشروع، شغّل `python3 scripts/local_ui.py` أو `py -3 scripts/local_ui.py` على ويندوز. افتح العنوان الكامل على الجهاز نفسه واختر **Try a net example**. في هذا المثال الافتراضي، يتبقى تحصيل 30 درهما مغربيا. استخدم عملة واحدة بمنزلتين عشريتين لكل عملية مراجعة. حافظ على خصوصية الملفات والعنوان. للإيقاف اضغط Ctrl+C.
+### العربية
+
+شغّل الأمر أعلاه وافتح العنوان المحلي، ثم اختر **Net · map CSV columns visually**. حدّد ثلاثة ملفات CSV منفصلة للطلبات وتفاصيل شركة التوصيل وكشف الدفعات، لشهر واحد وبعملة واحدة ذات منزلتين عشريتين. اربط الأعمدة وحدّد معاني الحالات وراجع المعاينة قبل التأكيد. استخدم صفًا لكل حركة، أو صفًا لكل شحنة مع فصل مبالغ التحصيل والرسوم والمبالغ المستردة. الأمثلة افتراضية. لم نتحقق من توافق أي تنسيق خاص بشركة توصيل، ولا تتحقق الأداة من وصول الأموال إلى البنك.
 
 ## Choosing a currency
 
@@ -27,7 +31,7 @@ The examples use MAD. For a store collecting EUR, use EUR in every amount record
 From the extracted project folder, open a terminal. Run **`py -3 scripts/local_ui.py`** on Windows or **`python3 scripts/local_ui.py`** on macOS or Linux. Use Python 3.10 or later. Copy the **entire** printed address, including the part after `#`, into a browser on that same computer. Keep the terminal open. Refreshing clears access, so reopen the printed address if needed.
 
 1. Choose **Try a net example** to see MAD 230 expected, 200 paid and 30 outstanding. The example replaces current selections.
-2. For your own files, choose gross canonical, gross with mapping JSON, or net settlement. Use the [gross headers](references/input-contract.md) or [net templates](references/settlement-contract.md). Only the mapped option accepts custom CSV/TSV layouts. It produces a preview and, on success, canonical copies to review before a separate gross audit.
+2. For your own files, choose gross canonical, gross with mapping JSON, or net settlement. Use the [gross headers](references/input-contract.md) or [net templates](references/settlement-contract.md). For custom CSV/TSV layouts choose the matching gross or net mapping option. Select **Net · map CSV columns visually** to create a mapping without writing JSON. Gross mapping produces canonical copies for a separate gross audit. Net mapping requires preview and confirmation.
 3. Select each file and, for Excel, its visible worksheet. Changing the worksheet clears prior results and requires fresh confirmations. Confirm the currency and payment basis. For net, confirm the month, eligible deductions and whether **all** orders, fees, refunds, collections and payouts are covered. Never confirm unknown terms.
 4. Run the review. Complete describes the input contract, even when money remains outstanding. For provisional results inspect the full JSON before relying on any totals. Fatal means no report. Download reports and `sources.json` before changing inputs. Open CSV identifiers as text.
 5. Close the tab and press Ctrl+C in the terminal. Keep the session link and downloads private. Use a trusted computer and a private download folder. Never expose the loopback port, share the link, or upload records to a remote preview.
@@ -35,6 +39,8 @@ From the extracted project folder, open a terminal. Run **`py -3 scripts/local_u
 The UI listens only on 127.0.0.1. It accepts 2 MiB per file, 64 KiB mapping JSON and 9 MiB per encoded request. It runs the same scripts in a temporary directory and removes temporary files after each normal request. Reports up to 16 MiB stay in the browser until downloaded or cleared. No telemetry or external assets. Local browser history, extensions, backups and downloaded files remain your responsibility.
 
 ### Optional Excel input
+
+The visual mapper accepts custom delimited text only. For Excel, choose a canonical gross or net workflow.
 
 CSV needs no package installation. For Excel, the tested reader is **openpyxl 3.1.5**. Only if you choose to install it, use a virtual environment and the official Python Package Index via `python3 -m pip install --index-url https://pypi.org/simple openpyxl==3.1.5` (Windows uses `py -3` in place of `python3`). Installation requires internet. Running the tool does not.
 
@@ -85,6 +91,12 @@ This separate French and Spanish example settles order 0001 for MAD 200.10 with 
 
 Match `preview_audit.issues` lines to `sources` records by `preview_line`. Use `source_end_line` and the original file’s SHA-256 to locate rejected rows. Preview audit hashes cover staged CSVs. The preview omits raw rows and unmapped columns.
 
+## Reuse a private CSV mapping
+
+Choose **Net · map CSV columns visually** and pick three files. Assign each column or explicitly ignore it, define the source labels, then review the preview before confirming. The [guided example](references/net-import.md) supports a row per movement or a row per shipment with separate gross, fee and refund amounts. Both require a separate payout statement.
+
+The synthetic example yields MAD 230 expected and MAD 200 reported paid. Use **Save private mapping JSON** on the preview to reuse your choices with **Net · custom CSV with mapping JSON**. Keep that file private because it includes source headers and category labels. Incomplete evidence, unknown statuses and repeated references block export. Provider templates remain **UNVERIFIED**.
+
 ## Compare net courier settlements separately
 
 Use this opt-in command only after confirming the [settlement contract](references/settlement-contract.md). It reads three canonical CSVs directly. Keep payouts out of the gross audit and mapper. Run from the repository root with a fresh output directory.
@@ -96,6 +108,8 @@ python scripts/settle_cod.py --orders fixtures/settlement/orders.csv --lines fix
 Create the private `local-reports` parent first as shown above. In `settlement.json`, batch B01 shows MAD 300 delivered and collected, minus 30 eligible fees and 40 refunded by the courier. Expected net is **MAD 230**, reported paid is **MAD 200**, and **MAD 30 remains outstanding**. Refused face value of MAD 150 stays separate.
 
 Use `--coverage incomplete` if any order, fee, refund, collection or payout evidence may be missing. This stops comparisons and produces a provisional report. Keep the JSON private. It contains identifiers and amounts.
+
+[View the synthetic settlement screenshot](docs/assets/net-review.png).
 
 ## Use as an agent skill
 

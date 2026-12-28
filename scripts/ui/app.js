@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const token = location.hash.slice(1);
 history.replaceState(null, "", "/");
-const roles = {gross:["orders","remittances"], mapped:["orders","remittances","config"],
+const roles = {wizard:["orders","lines","payouts"], import:["orders","lines","payouts","config"], gross:["orders","remittances"], mapped:["orders","remittances","config"],
                net:["orders","lines","payouts"]};
 const labels = {orders:"Orders", remittances:"Gross remittances", config:"Mapping JSON",
                 lines:"Collections and deductions", payouts:"Reported payouts"};
@@ -25,7 +25,7 @@ function message(title, text, warn=false) {
   clearResult();
   add($("result"),"span",title,"badge"+(warn?" warn":""));
   add($("result"),"p",text);
-  if (warn && innerWidth <= 850) $("result").scrollIntoView();
+  if (warn && (innerWidth <= 850 || $("mode").value==="wizard")) $("result").scrollIntoView();
 }
 function reset() {
   message("Ready for files","Your balances, exceptions and downloads will appear here. Try the example to see a synthetic settlement.");
@@ -57,7 +57,9 @@ function configure() {
   demoActive=false;
   $("currency").value="";
   $("period").value="";
-  const mode = $("mode").value, net = mode === "net";
+  const mode = $("mode").value, visual=mode==="wizard", net = visual || mode === "net" || mode === "import";
+  wizard.init(visual);
+  $("run").textContent=(visual||mode==="import")?"Preview import →":"Run review →";
   $("files").replaceChildren();
   document.querySelectorAll(".net").forEach(el => {
     el.hidden = !net;
@@ -67,13 +69,13 @@ function configure() {
   $("coverage").value = "";
   $("basis").textContent = net ? "Collections are gross COD and payouts are net for this month." :
     "Remittances are gross COD before fees, in the same currency and export window.";
-  $("hint").textContent = mode === "mapped" ? "CSV or TSV + JSON. Review the preview before using the copies." :
+  $("hint").textContent = visual ? "Select three CSVs, map the columns, then confirm the details." : mode === "import" ? "Three CSVs + JSON · one row per event. Use a separate payout statement." : mode === "mapped" ? "CSV or TSV + JSON. Review the preview before using the copies." :
     "Canonical CSV or plain XLSX · 2 MiB per file. Use text for IDs.";
   for (const role of roles[mode]) {
     const label = add($("files"),"label",labels[role]);
     const input = add(label,"input");
     input.type="file"; input.id=role; input.required=true;
-    input.accept=role==="config"?".json":mode==="mapped"?".csv,.tsv":".csv,.xlsx";
+    input.accept=role==="config"?".json":(visual||mode==="mapped"||mode==="import")?".csv,.tsv":".csv,.xlsx";
     const holder = add($("files"),"div");
     input.onchange = async () => {
       if (demoActive) {
@@ -83,6 +85,7 @@ function configure() {
       }
       resetDeclarations();
       holder.replaceChildren();
+      if (visual) { wizard.reset(role); return; }
       const f = input.files[0];
       if (!f || !/\.xlsx$/i.test(f.name)) return;
       try {
@@ -109,6 +112,26 @@ function details(label, data, open=false) {
 function render({report, reports}, currency, example) {
   clearResult();
   const raw = JSON.parse(reports[report]);
+  if (report === "import.json") {
+    const root=$("result"), ready=raw.status==="ready_for_review";
+    add(root,"span",ready?"Preview · confirmation required":"Provisional · import blocked",ready?"badge":"badge warn");
+    add(root,"h2","Net import · "+currency+" · "+raw.assumptions.period);
+    if (!ready) {
+      add(root,"p","No settlement or CSV copies produced. Correct the source or mapping and preview again.");
+      for (const issue of raw.issues.slice(0,10)) add(root,"p",issue);
+    }
+    for (const [role,meta] of Object.entries(raw.sources)) {
+      details(labels[role]+" · "+meta.mapped_rows+" mapped / "+meta.records.length+" read",meta.records.slice(0,10));
+    }
+    if (ready) {
+      add(root,"p","Inspect the first 10 rows above and the full import.json below. Confirm IDs, amounts, event meanings and ignored columns against your mapping.");
+      const confirm=add(root,"button","Confirm import and compare payouts");
+      confirm.onclick=()=>submit(false,raw.confirmation);
+      if ($("mode").value==="wizard") wizard.offerSave(root);
+    }
+    downloads(reports);
+    return;
+  }
   const r = raw.preview_audit || raw;
   const net = !!r.batches, totals = net ? r.compared_totals : r.totals;
   const root = $("result"), warn = r.status === "provisional";
@@ -142,6 +165,10 @@ function render({report, reports}, currency, example) {
     pointers[key] = {input_rows:meta.input_rows, references:Object.entries(records).slice(0,20)};
   }
   details("Row references · first 20 per file",pointers);
+  downloads(reports);
+}
+function downloads(reports) {
+  const root=$("result");
   details("Source files & SHA-256",JSON.parse(reports["sources.json"]));
   add(root,"p","Download the full reports and source references.");
   for (const [name,body] of Object.entries(reports)) {
@@ -150,13 +177,13 @@ function render({report, reports}, currency, example) {
     urls.push(a.href);
     a.download=name;
   }
-  if (innerWidth<=850) root.scrollIntoView();
+  if (innerWidth<=850 || $("mode").value==="wizard") root.scrollIntoView();
 }
-async function submit(example) {
+async function submit(example,confirm) {
   message("Checking records","Reading files locally…");
   const current=revision;
   const mode=$("mode").value;
-  const data={mode,currency:$("currency").value,period:$("period").value,coverage:$("coverage").value,
+  const data={mode,confirm,currency:$("currency").value,period:$("period").value,coverage:$("coverage").value,
     confirmed:$("confirmed").checked,deductions:$("deductions").checked,files:{}};
   try {
     for (const role of roles[mode]) {
@@ -164,6 +191,11 @@ async function submit(example) {
       data.files[role].sheet=$(role+"Sheet")?.value;
     }
     if (current !== revision) return;
+    if (mode==="wizard") {
+      data.mode="import";
+      data.files.config=await attachment(wizard.build());
+      if (current!==revision) return;
+    }
     const result=await post("/run",data);
     if (current===revision) render(result,data.currency,example);
   } catch(e) {
@@ -192,3 +224,12 @@ $("demo").onclick=()=>{
 };
 configure();
 if (!token) message("Session required","Open the full address printed in the terminal.",true);
+
+// Keep the mapping step before the declaration controls on narrow screens.
+const narrow = matchMedia("(max-width:850px)");
+function positionEditor() {
+  if (narrow.matches) $("files").after($("wizard"));
+  else $("result").before($("wizard"));
+}
+narrow.addEventListener("change",positionEditor);
+positionEditor();
