@@ -1,0 +1,61 @@
+{
+  "version": "0.1",
+  "status": "complete_within_contract",
+  "currency": "MAD",
+  "scope": "accepted valid-record subset; gross COD principal only",
+  "inputs": {
+    "orders": {
+      "sha256": "66609d7f1199391ab5cd79d3df6024121a22cc989fba90894abf55b9cb8af076",
+      "input_rows": 3,
+      "accepted_unique_ids": 3,
+      "accepted_sources": {
+        "0001": {
+          "lines": [
+            2
+          ],
+          "amount": "200.00",
+          "status": "delivered"
+        },
+        "0002": {
+          "lines": [
+            3
+          ],
+          "amount": "300.00",
+          "status": "delivered"
+        },
+        "0003": {
+          "lines": [
+            4
+          ],
+          "amount": "150.00",
+          "status": "refused"
+        }
+      }
+    },
+    "remittances": {
+      "sha256": "bc26acef274a7c29c51a77546ed29a107958c7618e8d07c5d0e2ecbc4ff05fca",
+      "input_rows": 1,
+      "accepted_unique_ids": 1,
+      "accepted_sources": {
+        "PAY001": {
+          "lines": [
+            2
+          ],
+          "amount": "200.00",
+          "order_id": "0001"
+        }
+      }
+    }
+  },
+  "totals": {
+    "delivered": "500.00",
+    "remitted": "200.00",
+    "outstanding": "300.00",
+    "overpayment": "0.00",
+    "refused_face": "150.00",
+    "cancelled_face": "0.00",
+    "pending_face": "0.00"
+  },
+  "issues": [],
+  "ledger_rows": 3
+}

@@ -1,0 +1,4 @@
+order_id,status,face_amount,currency,linked_remitted,outstanding,overpayment,subset_state,report_status
+0001,delivered,200.00,MAD,200.00,0.00,0.00,settled,complete_within_contract
+0002,delivered,300.00,MAD,0.00,300.00,0.00,unremitted,complete_within_contract
+0003,refused,150.00,MAD,0.00,0.00,0.00,not_applicable,complete_within_contract

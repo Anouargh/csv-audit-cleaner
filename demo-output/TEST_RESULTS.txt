@@ -1,0 +1,19 @@
+test_bad_currency_and_amount (test_audit.AuditTests.test_bad_currency_and_amount) ... ok
+test_baseline (test_audit.AuditTests.test_baseline) ... ok
+test_cli_output_existing_not_overwritten (test_audit.AuditTests.test_cli_output_existing_not_overwritten) ... ok
+test_conflict_event (test_audit.AuditTests.test_conflict_event) ... ok
+test_conflict_order (test_audit.AuditTests.test_conflict_order) ... ok
+test_decimal_exact (test_audit.AuditTests.test_decimal_exact) ... ok
+test_equivalent_order_and_event_duplicates (test_audit.AuditTests.test_equivalent_order_and_event_duplicates) ... ok
+test_formula_identifier_rejected (test_audit.AuditTests.test_formula_identifier_rejected) ... ok
+test_header_failure (test_audit.AuditTests.test_header_failure) ... ok
+test_id_case_sensitive (test_audit.AuditTests.test_id_case_sensitive) ... ok
+test_invalid_duplicate_quarantines_valid_id (test_audit.AuditTests.test_invalid_duplicate_quarantines_valid_id) ... ok
+test_orphan_and_refused (test_audit.AuditTests.test_orphan_and_refused) ... ok
+test_partial_and_overpay_never_net (test_audit.AuditTests.test_partial_and_overpay_never_net) ... ok
+test_provenance_and_provisional_ledger (test_audit.AuditTests.test_provenance_and_provisional_ledger) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.106s
+
+OK

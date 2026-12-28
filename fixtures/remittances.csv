@@ -1,0 +1,2 @@
+event_id,order_id,amount,currency
+PAY001,0001,200.00,MAD

@@ -1,0 +1,4 @@
+order_id,status,amount,currency
+0001,delivered,200.00,MAD
+0002,delivered,300.00,MAD
+0003,refused,150.00,MAD
