@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="494" viewBox="0 0 1280 494" role="img" aria-labelledby="title desc" font-family="DejaVu Sans, sans-serif">
+<title id="title">Three orders, one payment</title>
+<desc id="desc">PAY001 settles order 0001. Order 0002 has MAD 300 outstanding. Order 0003 was refused. Its face amount is not a loss.</desc>
+<rect x="0" y="0" width="1280" height="494" rx="0" fill="#10273d"/>
+<text x="40" y="52" font-size="22" fill="#66e4c9" font-weight="700">BEFORE   /   SYNTHETIC EXPORTS</text>
+<text x="40" y="103" font-size="26" fill="#ffffff" font-weight="400">0001    Delivered    200 MAD</text>
+<text x="40" y="141" font-size="26" fill="#ffffff" font-weight="400">0002    Delivered    300 MAD</text>
+<text x="40" y="179" font-size="26" fill="#ffffff" font-weight="400">0003    Refused      150 MAD</text>
+<rect x="616" y="79" width="620" height="104" rx="16" fill="#1b3952"/>
+<text x="642" y="118" font-size="24" fill="#66e4c9" font-weight="700">Courier event PAY001</text>
+<text x="642" y="158" font-size="26" fill="#ffffff" font-weight="400">200 MAD applied to order 0001</text>
+<text x="40" y="247" font-size="22" fill="#ffcd77" font-weight="700">AFTER   /   ORDER 0002 REMAINS UNPAID</text>
+<rect x="40" y="272" width="285" height="132" rx="16" fill="#1b3952"/>
+<text x="60" y="312" font-size="25" fill="#c4d9e6" font-weight="400">Delivered</text>
+<text x="60" y="375" font-size="39" fill="#ffffff" font-weight="700">500 MAD</text>
+<rect x="344" y="272" width="285" height="132" rx="16" fill="#1b3952"/>
+<text x="364" y="312" font-size="25" fill="#c4d9e6" font-weight="400">Remitted</text>
+<text x="364" y="375" font-size="39" fill="#66e4c9" font-weight="700">200 MAD</text>
+<rect x="648" y="272" width="285" height="132" rx="16" fill="#1b3952"/>
+<text x="668" y="312" font-size="25" fill="#c4d9e6" font-weight="400">Outstanding</text>
+<text x="668" y="375" font-size="39" fill="#ffcd77" font-weight="700">300 MAD</text>
+<rect x="952" y="272" width="285" height="132" rx="16" fill="#1b3952"/>
+<text x="972" y="312" font-size="25" fill="#c4d9e6" font-weight="400">Refused face</text>
+<text x="972" y="375" font-size="39" fill="#ffffff" font-weight="700">150 MAD</text>
+<text x="40" y="458" font-size="26" fill="#c4d9e6" font-weight="400">The refused order’s face amount does not measure financial loss.</text>
+</svg>

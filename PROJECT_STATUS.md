@@ -34,3 +34,11 @@ Both exited 0. Parsed audit.json equaled preview_audit including hashes. MAD 200
 Local development/cod-001 fix 8cd4b3c55dd7424fc77987fc52bda6072401ed29 from f8f191ca2348e47596387f734c02d91e1e401da1. Removed raw row copies and unmapped headers. The formula test now checks rejection and omission instead of requiring raw text. Added a multiline ignored-note regression covering accepted, invalid and quarantined rows. Updated skill and contract guidance.
 
 Clean detached worktree at the fix commit, `python -m unittest discover -s tests` passed 29/29. Repeated the three demo commands above. Both CLIs exited 0 and parsed audit.json matched preview_audit. Mapped IDs and amounts remain private. Independent external suite was not rerun here.
+
+## v0.2.0-beta release candidate
+
+- Accepted local COD-001 source on development/cod-001 at 84ee4bc39319d42daf0b80b921b9091ef3e030cb.
+- Coordinator-reported private PR #1 revision be22bc05c315da67398b709a0f958fe5811af6a3. Remote state was not independently checked during offline preparation.
+- Local release/v0.2.0-beta adds the MIT license, README, diagrams, social preview and this evidence only. The accompanying archive manifest identifies the candidate commit. No merge or public release has been performed here.
+
+Python 3.12.14, `python -m unittest discover -s tests -v` passed 29/29. Ran the README sample with `python scripts/audit_cod.py --orders fixtures/orders.csv --remittances fixtures/remittances.csv --currency MAD --out-dir local-reports/sample` and both mapping demo commands above. All three exited 0. Original MAD totals were 500.00 delivered, 200.00 remitted, 300.00 outstanding and 150.00 refused face. Mapped audit matched the preview. All six README links resolved locally. Both SVGs parsed and rendered in Inkscape. The social preview is 1280 × 640. No live GitHub display, agent integration or real merchant data was tested.
